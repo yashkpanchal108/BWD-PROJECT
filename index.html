@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitZone Gym</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+        }
+        header {
+            background: #080808;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: orange;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: bold;
+        }
+        nav a:hover { color: orange; }
+        .btn {
+            display: inline-block;
+            background: orange;
+            color: black;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn:hover { background: white; }
+        .home {
+            min-height: 500px;
+            padding: 120px 8%;
+            background: linear-gradient(90deg, #000 25%, #0009),
+                url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600') center/cover;
+        }
+        .home h1 { font-size: 55px; margin-bottom: 15px; }
+        .home span, .heading span, footer span { color: orange; }
+        .home p { font-size: 19px; margin: 20px 0 30px; }
+        section { padding: 70px 8%; text-align: center; }
+        .heading { font-size: 35px; margin-bottom: 35px; }
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.8;
+            color: #ccc;
+        }
+        .services, .plans {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .box {
+            background: #222;
+            padding: 30px;
+            width: 280px;
+            border: 1px solid #444;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+        .box:hover {
+            border-color: orange;
+            transform: translateY(-8px);
+        }
+        .box h3 { color: orange; margin-bottom: 15px; font-size: 23px; }
+        .box p { color: #ccc; line-height: 1.6; }
+        .price { font-size: 28px; margin: 20px 0; font-weight: bold; }
+        .box ul { list-style: none; line-height: 2; margin-bottom: 20px; }
+        .contact form { max-width: 500px; margin: auto; }
+        .contact input, .contact textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #555;
+            border-radius: 8px;
+            background: #222;
+            color: white;
+            font-size: 16px;
+        }
+        .contact textarea { height: 120px; resize: vertical; }
+        .contact button { width: 100%; margin-top: 10px; }
+        footer { background: #080808; padding: 25px; text-align: center; color: #aaa; }
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 18px; }
+            nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+            nav a { margin: 0; }
+            .home { padding: 90px 7%; }
+            .home h1 { font-size: 38px; }
+            .services, .plans { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">FitZone GYM</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#membership">Membership</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a href="#membership" class="btn">Join Now</a>
+    </header>
+
+    <section class="home" id="home">
+        <h1>Welcome to <span>FitZone GYM</span></h1>
+        <h2>Stronger Body. Healthier Mind.</h2>
+        <p>Get fit, stay healthy and achieve your fitness goals with us!</p>
+        <a href="#services" class="btn">Start Training</a>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="heading">About <span>Us</span></h2>
+        <p>Welcome to FitZone Gym! We provide a friendly environment with modern gym equipment and experienced trainers. Our goal is to help people enjoy fitness and build healthy habits.</p>
+    </section>
+
+    <section id="services">
+        <h2 class="heading">Our <span>Services</span></h2>
+        <div class="services">
+            <div class="box">
+                <h3>Personal Training</h3>
+                <p>Get personal guidance from our experienced trainers.</p>
+            </div>
+            <div class="box">
+                <h3>Yoga Classes</h3>
+                <p>Enjoy yoga sessions for flexibility and relaxation.</p>
+            </div>
+            <div class="box">
+                <h3>Cardio Zone</h3>
+                <p>Enjoy cardio activities in our dedicated fitness area.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="membership">
+        <h2 class="heading">Membership <span>Plans</span></h2>
+        <div class="plans">
+            <div class="box">
+                <h3>Basic Plan</h3>
+                <div class="price">₹999 / Month</div>
+                <ul><li>Gym Access</li><li>Basic Equipment</li><li>Fitness Support</li></ul>
+                <button class="btn" onclick="joinGym('Basic')">Join Now</button>
+            </div>
+            <div class="box">
+                <h3>Standard Plan</h3>
+                <div class="price">₹1499 / Month</div>
+                <ul><li>Gym Access</li><li>Personal Trainer</li><li>Group Classes</li></ul>
+                <button class="btn" onclick="joinGym('Standard')">Join Now</button>
+            </div>
+            <div class="box">
+                <h3>Premium Plan</h3>
+                <div class="price">₹1999 / Month</div>
+                <ul><li>Gym Access</li><li>Personal Trainer</li><li>Special Classes</li></ul>
+                <button class="btn" onclick="joinGym('Premium')">Join Now</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="heading">Contact <span>Us</span></h2>
+        <form onsubmit="sendMessage(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 <span>FitZone GYM</span>. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function joinGym(plan) {
+            alert("Thank you for choosing our " + plan + " Plan!");
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+            const name = document.getElementById("name").value;
+            alert("Thank you " + name + "! Your message has been received.");
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
